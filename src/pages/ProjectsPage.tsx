@@ -271,8 +271,6 @@ export default function ProjectsPage() {
       description: data.description,
       startDate: data.startDate,
       endDate: data.endDate,
-      workspaceId: state.currentWorkspace.id,
-      ownerId: state.currentUser.id,
       status: 'Active',
     });
     addActivity({

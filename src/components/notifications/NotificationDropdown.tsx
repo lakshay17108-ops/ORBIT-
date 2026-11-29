@@ -23,7 +23,7 @@ const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
   open,
   onClose,
 }) => {
-  const { state, dispatch } = useApp();
+  const { state, markNotificationRead, markAllNotificationsRead } = useApp();
   const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>(null);
 
@@ -46,11 +46,11 @@ const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
   }, [open, onClose]);
 
   const markAllRead = () => {
-    dispatch({ type: 'MARK_ALL_NOTIFICATIONS_READ' });
+    markAllNotificationsRead();
   };
 
   const markRead = (id: string) => {
-    dispatch({ type: 'MARK_NOTIFICATION_READ', payload: id });
+    markNotificationRead(id);
   };
 
   const handleNotificationClick = (id: string, link: string) => {
